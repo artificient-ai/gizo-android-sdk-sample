@@ -38,12 +38,20 @@ android {
     }
 
     compileOptions {
-        sourceCompatibility =  Sample.jvmVersion
-        targetCompatibility =  Sample.jvmVersion
+        sourceCompatibility = Sample.jvmVersion
+        targetCompatibility = Sample.jvmVersion
     }
+    // In app/build.gradle.kts
+
     kotlinOptions {
         jvmTarget = Sample.jvmTarget
+
+        freeCompilerArgs += arrayOf(
+            "-Xjvm-default=all",
+            "-Xopt-in=kotlin.RequiresOptIn"
+        )
     }
+
 
     packaging {
         jniLibs {
@@ -56,6 +64,19 @@ android {
 
 }
 
+// If you are using kapt directly (which you are via the plugin)
+// and the above doesn't work, you might need to configure kapt arguments
+// directly, though this is less common now with the plugin.
+// For older setups, it might look like this (but try the kotlinOptions first):
+/*
+tasks.withType<org.jetbrains.kotlin.gradle.tasks.KaptTask> {
+    kaptArgs {
+        arg("jvmTarget", Sdk.jvmTarget) // Or your specific JVM target
+        // Potentially other arguments if needed
+    }
+}
+*/
+
 dependencies {
     with(Android) {
         implementation(androidCore)
@@ -67,7 +88,7 @@ dependencies {
         implementation(material)
     }
 
-    with(Compose){
+    with(Compose) {
         implementation(composeBom)
         implementation(activity)
         implementation(ui)
@@ -79,7 +100,7 @@ dependencies {
         implementation(material3)
     }
 
-    with(Hilt){
+    with(Hilt) {
         implementation(hiltAndroid)
         implementation(hiltNavigationCompose)
         kapt(hiltAndroidCompiler)
@@ -103,3 +124,4 @@ dependencies {
 
     implementation("com.github.artificient-ai:gizo-android-sdk-alpha:2.0.9")
 }
+

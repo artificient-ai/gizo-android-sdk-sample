@@ -9,9 +9,9 @@ object Sample {
     private const val versionMajor = 0
     private const val versionMinor = 0
     private const val versionPatch = 1
-    const val compileSdk = 34
+    const val compileSdk = 35
     const val minSdk = 29
-    const val targetSdk = 34
+    const val targetSdk = 35
     const val versionCode = versionMajor * 10000 + versionMinor * 100 + versionPatch
     const val versionName = "$versionMajor.$versionMinor.$versionPatch"
     const val namespace = "de.artificient.gizo"

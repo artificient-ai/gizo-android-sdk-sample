@@ -20,5 +20,6 @@ dependencyResolutionManagement {
         }
     }
 }
+
 rootProject.name = "gizo-sdk-sample"
 include(":app")

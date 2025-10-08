@@ -41,8 +41,8 @@ import kotlinx.coroutines.launch
 class PermissionActivity : ComponentActivity() {
 
     private var REQUIRED_PERMISSIONS = arrayOf(
-        Manifest.permission.READ_PHONE_STATE,
-        Manifest.permission.RECORD_AUDIO,
+//        Manifest.permission.READ_PHONE_STATE,
+//        Manifest.permission.RECORD_AUDIO,
         Manifest.permission.ACTIVITY_RECOGNITION,
         Manifest.permission.CAMERA
     )
